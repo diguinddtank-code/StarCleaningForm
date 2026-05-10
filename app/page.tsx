@@ -1,18 +1,19 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Header } from './components/Header';
-import { LeadForm } from './components/LeadForm';
-import { TrustBadges, WhatClientsSay, WhyChooseUs, Services, Testimonials, InstagramSection, BeforeAfter, FAQ, TheStandard, RiskFreeGuarantee, UsVsThem } from './components/Features';
+import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
+import { Header } from '@/components/Header';
+import { LeadForm } from '@/components/LeadForm';
+import { TrustBadges, WhatClientsSay, WhyChooseUs, Services, Testimonials, InstagramSection, BeforeAfter, FAQ, TheStandard, RiskFreeGuarantee, UsVsThem } from '@/components/Features';
 import { MapPin, Phone, Mail, CheckCircle2, Star, ArrowRight, MousePointerClick, ShieldCheck, Instagram } from 'lucide-react';
 
-// Sticky Mobile CTA Component - UX Improvement: refined shadow and blur
+// Sticky Mobile CTA Component
 const StickyMobileCTA = () => {
   const [isVisible, setIsVisible] = useState(false);
   const { scrollY } = useScroll();
 
   useEffect(() => {
-    // Show after scrolling past hero (approx 600px)
-    return scrollY.onChange((latest) => {
+    return scrollY.on("change", (latest) => {
       setIsVisible(latest > 600);
     });
   }, [scrollY]);
@@ -21,7 +22,6 @@ const StickyMobileCTA = () => {
     const formElement = document.getElementById('lead-quote-form');
     if (formElement) {
       formElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      // Small focus timeout
       setTimeout(() => {
         document.getElementById('name')?.focus();
       }, 500);
@@ -51,7 +51,6 @@ const StickyMobileCTA = () => {
             onClick={scrollToForm}
             className="flex-1 bg-gradient-to-r from-brand-blue to-blue-600 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-blue-500/30 active:scale-95 transition-transform flex items-center justify-center gap-2 relative overflow-hidden ring-1 ring-white/20"
           >
-             {/* Pulse effect on button */}
              <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
             <span className="relative z-10 flex items-center gap-2 text-sm">Get Free Quote <ArrowRight className="w-4 h-4" /></span>
           </button>
@@ -61,30 +60,22 @@ const StickyMobileCTA = () => {
   );
 };
 
-// Hero Section Component with Parallax Video Background
+// Hero Section Component
 const Hero = () => {
   const { scrollY } = useScroll();
-  
-  // Parallax effect: Video moves slower than scroll
   const y = useTransform(scrollY, [0, 1000], [0, 400]);
-  
-  // Dynamic overlay: Darkens as user scrolls
   const overlayOpacity = useTransform(scrollY, [0, 500], [0, 0.7]);
 
   return (
     <section className="relative min-h-[100dvh] lg:min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-6 md:pt-32 md:pb-20 lg:py-32">
-      
-      {/* Parallax Background Container */}
       <motion.div 
         style={{ y }}
         className="absolute inset-0 w-full h-full z-0 flex items-center justify-center"
       >
-        {/* Superior Gradient Overlays for Readability */}
         <div className="absolute inset-0 bg-slate-900/60 z-10"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent z-10"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-transparent to-slate-900/20 z-10"></div>
         
-        {/* MOBILE VIDEO - SPECIFIC URL */}
         <video 
           autoPlay 
           loop 
@@ -96,7 +87,6 @@ const Hero = () => {
           <source src="https://i.imgur.com/Q7QVFW7.mp4" type="video/mp4" />
         </video>
 
-        {/* DESKTOP VIDEO - ORIGINAL URL */}
         <video 
           autoPlay 
           loop 
@@ -107,28 +97,22 @@ const Hero = () => {
           className="hidden lg:block absolute inset-0 w-full h-full object-cover object-[center_40%] scale-105" 
         >
           <source src="https://websites.godaddy.com/categories/v4/videos/raw/video/wVb4Eem" type="video/mp4" />
-          Your browser does not support the video tag.
         </video>
       </motion.div>
 
-      {/* Scroll darken overlay */}
       <motion.div 
         style={{ opacity: overlayOpacity }}
         className="absolute inset-0 bg-black z-10 pointer-events-none"
       />
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full h-full">
-        {/* Grid Layout: Compact mobile to pull form up */}
         <div className="grid lg:grid-cols-12 gap-4 lg:gap-8 xl:gap-16 items-center h-full">
-          
-          {/* Left Side Copy */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "circOut" }}
             className="lg:col-span-6 text-white text-center lg:text-left flex flex-col items-center lg:items-start"
           >
-            {/* Trust Pill - High Social Proof - HIDDEN ON MOBILE TO SAVE SPACE */}
             <motion.div 
               initial={{ y: -10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -150,7 +134,6 @@ const Hero = () => {
               </div>
             </motion.div>
             
-            {/* Headline - Typography Tuned for Mobile Compactness */}
             <h1 className="text-[2rem] leading-[1.1] sm:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-extrabold mb-3 md:mb-6 tracking-tight drop-shadow-2xl shadow-black/50">
               Reclaim Your <br/>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-white to-sky-100">Weekends.</span>
@@ -159,7 +142,6 @@ const Hero = () => {
             <p className="hidden sm:block text-sm sm:text-lg md:text-xl text-blue-100 mb-6 md:mb-8 leading-relaxed max-w-sm sm:max-w-xl mx-auto lg:mx-0 font-medium drop-shadow-lg">
               Don't spend your free time cleaning. We bring 5-star hotel standards to your home.
             </p>
-             {/* Mobile only short tagline */}
             <p className="text-xs text-blue-50/90 mb-4 font-medium drop-shadow-md sm:hidden max-w-[280px]">
                 5-star hotel standards. 100% guaranteed.
             </p>
@@ -180,7 +162,6 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Right Side Form - Floating Card */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -192,7 +173,6 @@ const Hero = () => {
                 <LeadForm />
               </div>
               
-              {/* Mobile Trust Signals - Compacted below form */}
               <div className="flex lg:hidden justify-center items-center gap-4 mt-4 text-[11px] text-white/90 font-bold uppercase tracking-wide">
                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-sm border border-white/10">
                   <CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> Guaranteed
@@ -203,24 +183,8 @@ const Hero = () => {
               </div>
             </div>
           </motion.div>
-
         </div>
       </div>
-      
-      {/* Scroll indicator - Hidden on Mobile */}
-      <motion.div 
-        style={{ opacity: useTransform(scrollY, [0, 200], [1, 0]) }}
-        className="absolute bottom-6 left-1/2 transform -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 z-20 pointer-events-none"
-      >
-        <span className="text-white/60 text-[10px] font-bold tracking-[0.2em] uppercase">Scroll</span>
-        <div className="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center p-1 backdrop-blur-sm">
-          <motion.div 
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-            className="w-1 h-1 bg-white/80 rounded-full"
-          />
-        </div>
-      </motion.div>
     </section>
   );
 };
@@ -230,8 +194,6 @@ const Footer = () => {
     <footer className="bg-white border-t border-slate-100 pt-16 md:pt-24 pb-24 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-16">
-          
-          {/* Brand */}
           <div className="col-span-1 md:col-span-1">
             <h4 className="text-2xl font-extrabold text-slate-900 mb-4 tracking-tight flex items-center gap-2">
               StarCleaning
@@ -250,7 +212,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Links */}
           <div>
             <h4 className="font-bold text-slate-900 mb-5">Company</h4>
             <ul className="space-y-3 text-slate-500 text-sm font-medium">
@@ -261,7 +222,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <h4 className="font-bold text-slate-900 mb-5">Get in Touch</h4>
             <ul className="space-y-4 text-slate-500 text-sm font-medium">
@@ -286,7 +246,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Service Areas */}
           <div>
             <h4 className="font-bold text-slate-900 mb-5">We Serve</h4>
             <div className="flex flex-wrap gap-2">
@@ -312,7 +271,7 @@ const Footer = () => {
   );
 };
 
-function App() {
+export default function Home() {
   return (
     <div className="font-sans text-slate-900 bg-white antialiased selection:bg-brand-blue selection:text-white overflow-x-hidden">
       <Header />
@@ -333,5 +292,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

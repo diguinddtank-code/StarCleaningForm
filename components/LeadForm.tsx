@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, HTMLMotionProps, Variants } from 'framer-motion';
+import { motion, AnimatePresence, HTMLMotionProps, Variants } from 'motion/react';
 import { Loader2, ArrowRight, User, Phone, MapPin, Mail, Sparkles, ChevronDown, X, ShieldCheck, Receipt, Home, Dog, Cat, Calendar, Check, ArrowLeft, Lock, CheckCircle, Tag, Info, Clock, Box, FileCheck, Gem, CalendarDays, Gift } from 'lucide-react';
 import { LeadFormData } from '../types';
 
@@ -274,11 +276,16 @@ export const LeadForm: React.FC = () => {
     const WEBHOOK_URL = 'https://webhook.infra-remakingautomacoes.cloud/webhook/sc';
 
     try {
-      await fetch(WEBHOOK_URL, {
+      const response = await fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, cityDetected: city }),
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
       if (typeof window !== 'undefined' && (window as any).fbq) {
           // Track Lead (No value sent as it is an inquiry)
           (window as any).fbq('track', 'Lead', {
@@ -294,7 +301,8 @@ export const LeadForm: React.FC = () => {
       }
       setShowSuccessModal(true);
     } catch (err) {
-      setShowSuccessModal(true);
+      console.error("Webhook submission error:", err);
+      setError("There was an error submitting your request. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

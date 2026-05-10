@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, Variants, useAnimation, AnimatePresence } from 'framer-motion';
+import { motion, Variants, useAnimation, AnimatePresence } from 'motion/react';
 import { ShieldCheck, Sparkles, Clock, Home, Building2, Box, Star, Quote, Heart, UserCheck, HeartHandshake, Instagram, ArrowRight, MoveHorizontal, Plus, Minus, HelpCircle, Trophy, MessageCircle, ThumbsUp, Share2, MoreHorizontal, Check, Shield, Award, X, AlertCircle, Zap, Crown, Diamond, Gem } from 'lucide-react';
 
 // Animation variants
